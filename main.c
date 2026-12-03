@@ -1,6 +1,8 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <time.h>
 #include "game.h"
+#include "bot.h"
 
 static void clear_stdin(void)
 {
@@ -20,11 +22,36 @@ int main(void)
     Game game;
     initialisation(&game);
 
+    srand(time(NULL));
+
     printf("Welcome to Dots and Boxes!\n");
+
+    int mode = 0;
+    while (mode != 1 && mode != 2)
+    {
+        printf("1. Two players\n2. Play against the bot\nChoose a mode: ");
+        fflush(stdout);
+        if (scanf("%d", &mode) == EOF)
+        {
+            return 0;
+        }
+        clear_stdin();
+    }
 
     while (game.score1 + game.score2 < 20)
     {
         printGrid(&game);
+        printf("Score: A = %d, B = %d\n", game.score1, game.score2);
+
+        if (mode == 2 && game.player == 'B')
+        {
+            int y1, x1, y2, x2;
+            botMove(&game, &y1, &x1, &y2, &x2);
+            printf("\nBot (B) plays: %d %d %d %d\n", y1, x1, y2, x2);
+            play(&game, y1, x1, y2, x2);
+            continue;
+        }
+
         printf("\nPlayer %c, enter two dots (row col row col): ", game.player);
         fflush(stdout);
         int r1, c1, r2, c2;
