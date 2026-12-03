@@ -2,8 +2,8 @@
 
 void initialisation(Game* game){
 
-    for(int i=0;i<9; i++){
-        for(int j=0;j< 11; j++ ){
+    for(int i=0;i<ROWS; i++){
+        for(int j=0;j< COLS; j++ ){
             if(i%2==1)
                 game->grid[i][j]=' ';
             else {  
@@ -19,8 +19,8 @@ void initialisation(Game* game){
 }
 
 void printGrid(const Game* game){
-    for(int i=0;i<9;i++){
-        for(int j=0;j<11;j++){
+    for(int i=0;i<ROWS;i++){
+        for(int j=0;j<COLS;j++){
             printf("%c ", game->grid[i][j]);
         }
         printf("\n");
@@ -69,7 +69,7 @@ int play(Game *game, int y1, int x1, int y2, int x2){
 }
 
 int checkSquare(Game *game, int y, int x){
-    if(y>=8 || x>=10 || y<=0 || x<=0)
+    if(y>=ROWS-1 || x>=COLS-1 || y<=0 || x<=0)
         return 1;
     if(game->grid[y][x]!= ' ')
         return 1;

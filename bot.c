@@ -25,18 +25,18 @@ static int maxSidesNextTo(const Game *game, int r, int c){
     int s;
     if(r%2==0){
         if(r>0){ s=countSides(game, r-1, c); if(s>best) best=s; }
-        if(r<8){ s=countSides(game, r+1, c); if(s>best) best=s; }
+        if(r<ROWS-1){ s=countSides(game, r+1, c); if(s>best) best=s; }
     }
     else{
         if(c>0){ s=countSides(game, r, c-1); if(s>best) best=s; }
-        if(c<10){ s=countSides(game, r, c+1); if(s>best) best=s; }
+        if(c<COLS-1){ s=countSides(game, r, c+1); if(s>best) best=s; }
     }
     return best;
 }
 
 static int findCompletingLine(const Game *game, int *rOut, int *cOut){
-    for(int r=0;r<9;r++){
-        for(int c=0;c<11;c++){
+    for(int r=0;r<ROWS;r++){
+        for(int c=0;c<COLS;c++){
             if((r+c)%2==1 && game->grid[r][c]==' ' && maxSidesNextTo(game, r, c)==3){
                 *rOut=r;
                 *cOut=c;
@@ -73,8 +73,8 @@ void botMove(Game *game, int *y1, int *x1, int *y2, int *x2){
 
     int safeR[49], safeC[49];
     int nbSafe=0;
-    for(r=0;r<9;r++){
-        for(c=0;c<11;c++){
+    for(r=0;r<ROWS;r++){
+        for(c=0;c<COLS;c++){
             if((r+c)%2==1 && game->grid[r][c]==' ' && maxSidesNextTo(game, r, c)<=1){
                 safeR[nbSafe]=r;
                 safeC[nbSafe]=c;
@@ -89,8 +89,8 @@ void botMove(Game *game, int *y1, int *x1, int *y2, int *x2){
     }
 
     int bestR=-1, bestC=-1, bestGiven=100;
-    for(r=0;r<9;r++){
-        for(c=0;c<11;c++){
+    for(r=0;r<ROWS;r++){
+        for(c=0;c<COLS;c++){
             if((r+c)%2==1 && game->grid[r][c]==' '){
                 int given=boxesGivenAway(game, r, c);
                 if(given<bestGiven){

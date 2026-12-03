@@ -38,7 +38,7 @@ int main(void)
         clear_stdin();
     }
 
-    while (game.score1 + game.score2 < 20)
+    while (game.score1 + game.score2 < TOTAL_BOXES)
     {
         printGrid(&game);
         printf("Score: A = %d, B = %d\n", game.score1, game.score2);
@@ -66,7 +66,8 @@ int main(void)
             printf("Invalid input, enter four numbers.\n");
             clear_stdin();
             continue;
-        }
+        } 
+        clear_stdin();
 
         int res = play(&game, r1, c1, r2, c2);
         if (res == 1)

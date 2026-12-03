@@ -4,8 +4,12 @@
 #include <stdio.h>
 #include <stdlib.h>
 
+#define ROWS 9
+#define COLS 11
+#define TOTAL_BOXES
+
 typedef struct {
-    char grid[9][11];
+    char grid[ROWS][COLS];
     int score1;
     int score2;
     char player;
@@ -15,5 +19,5 @@ typedef struct {
 void initialisation(Game *game);
 void printGrid(const Game *game);
 int play(Game *game, int y1, int x1, int y2, int x2);
-int checkSquare(Game *game, int x, int y);
+int checkSquare(Game *game, int y, int x);
 #endif
