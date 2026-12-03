@@ -6,7 +6,7 @@
 
 #define ROWS 9
 #define COLS 11
-#define TOTAL_BOXES
+#define TOTAL_BOXES 20
 
 typedef struct {
     char grid[ROWS][COLS];
