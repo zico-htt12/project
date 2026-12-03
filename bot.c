@@ -88,7 +88,8 @@ void botMove(Game *game, int *y1, int *x1, int *y2, int *x2){
         return;
     }
 
-    int bestR=-1, bestC=-1, bestGiven=100;
+    int bestR=-1, bestC=-1, bestGiven=TOTAL_BOXES+1;
+    int ties=0;
     for(r=0;r<ROWS;r++){
         for(c=0;c<COLS;c++){
             if((r+c)%2==1 && game->grid[r][c]==' '){
@@ -97,6 +98,14 @@ void botMove(Game *game, int *y1, int *x1, int *y2, int *x2){
                     bestGiven=given;
                     bestR=r;
                     bestC=c;
+                    ties=1;
+                }
+                else if(given==bestGiven){
+                    ties++;
+                    if(rand()%ties==0){
+                        bestR=r;
+                        bestC=c;
+                    }
                 }
             }
         }
